@@ -1,8 +1,7 @@
-# Draf quote submisi Qora Developer Grant #001
+# Qora Developer Grant #001 submission
 
-Status: deploy Devnet + tes nyata + publish GitHub SELESAI 25 Des 2026. Sisa: user quote postingan asli
-https://x.com/i/status/2136183891052667205 dari HP sebelum
-1 Januari 2027 06.59 WIB. Muse tidak posting atas nama user.
+Status: Devnet deploy, live tests, GitHub publish, and X quote submission completed 25 Dec 2026.
+Quote: https://x.com/xjackyoung36/status/2136449961260896298
 
 ---
 
