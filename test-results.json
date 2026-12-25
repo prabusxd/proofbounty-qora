@@ -1,0 +1,130 @@
+{
+  "programId": "9ngKZ8oVXxBXptmNmryAYosNm6HNqzE9fKQ6CCZCGQMm",
+  "rpc": "https://api.devnet.solana.com",
+  "steps": [
+    {
+      "label": "fund AjKJNLeN5TrzoqMAHfLbtzr6eXdKStyq1nwXAyis99fo",
+      "signature": "5qPGHbSuHsg1p6Dvwh6pCCTMGvTtsJbyWiMnMs9YmqNSgZLDs9EgAp5QG25JmW779aSde8hktJBjDdzJ7DDhghFb"
+    },
+    {
+      "label": "fund 8EvxbDB94PewEF8jxQFmDsYWWUEgcWR8N9irZhAzVR5C",
+      "signature": "8qSNrgDEPhJ9wDZzhixYUxWwhi2ZTuJHE1DfjY3t5F25kPnJ5C8vN9zFvfAHYccPDbEEUx7WqcaKiX9Nca5C86B"
+    },
+    {
+      "label": "initialize_board",
+      "signature": "4kHsVrLjiHLeo4QZLxXiFanMo9s3jubU8wpTwotNGq3WZSpKggkHJ1qRZNUo2RJctEkTt4RVaY5Xiijtry87MjyQ",
+      "err": null,
+      "slot": 536944928
+    },
+    {
+      "label": "create_bounty",
+      "signature": "HQavCLaY85DfDTzVsK51jBpeV1vd2Ghpa96q96k8j3T3799ALSRWHQDbuiv1XrrPjxV9UUXSdWtsgEDvq51sWPm",
+      "err": null,
+      "slot": 536944940
+    },
+    {
+      "label": "reject_create_zero_reward",
+      "signature": "5fmPfBxvi5pgb4UAY4SpLQvsJbXQvNVcPXTgDe5TJZbRuzS4xGTGGvgVNGSGiHxZEAxCbdKq3pgvkAvFyxSB98fk",
+      "err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1030
+          }
+        ]
+      },
+      "slot": 536944949
+    },
+    {
+      "label": "claim",
+      "signature": "54ubrMSa24h2GAjYPTDmbkogda2W7e4vQv9eDFFwfm4wkrs7zGg6fUY6Qis1PevLa9DbhKH97AjoLqiBcoiPFGyB",
+      "err": null,
+      "slot": 536944959
+    },
+    {
+      "label": "reject_second_claim",
+      "signature": "26eCgKgU5ysMAyqxeX2L4VmFyycJZ256NzD62jsbTjmJNoTdE6iGoinWACJ9TnnCSTrEWSPuLmEhMnoQiGWWpQ2J",
+      "err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1033
+          }
+        ]
+      },
+      "slot": 536944964
+    },
+    {
+      "label": "submit_proof",
+      "signature": "LSsK1Ne8unFuJEBuf5mWCPL7T9LgSQt3wQoN3Ujakf3bbnukKSnaKyuajrHpT7cWnsitYyFK8JVajDEMJtjiEvJ",
+      "err": null,
+      "slot": 536944976
+    },
+    {
+      "label": "reject_proof",
+      "signature": "5XDkbHAY7JiM2VYY3VFaCjFAN297phVZ2xfAE42wfeoakmcWaEDPArMeM1uRwiV9jMWWdYN7QnyZPkS518g87cME",
+      "err": null,
+      "slot": 536944986
+    },
+    {
+      "label": "submit_proof_revision",
+      "signature": "Cm3h3vx2k55NjVPNXTwUPCi8iBcFRW6dreU2gNzoorwTGvAB4cqTGyftiBvQTn1cKCPxiKvuiMsT6qq8KJKqizY",
+      "err": null,
+      "slot": 536945001
+    },
+    {
+      "label": "reject_approve_by_stranger",
+      "signature": "4FMxjVxNChRaozRwyWYxyKDqBCXzZsE8dEigTrtSe9XKqCaVRQiJy4qwFVtkShTznauuFMReAuzDEs4zjiwuz4Zx",
+      "err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 4
+          }
+        ]
+      },
+      "slot": 536945012
+    },
+    {
+      "label": "approve_and_pay",
+      "signature": "3KuN1TSF5oCm4jw5qzvjzjequvHaEYRVdNq6VgGFSQusEQwo4p1bqR47SuXXzADZHuwMFcYkVtQEzCpXmFpfCFh9",
+      "err": null,
+      "slot": 536945024
+    },
+    {
+      "label": "reject_cancel_after_paid",
+      "signature": "2wupukubGPrXcAgKGuXdNDAghQqxD1vYzHKcHn959UhuXsbi4CiC1ispQ2qMJhrpHKT6hyGMLjePfH7qSHUFo6XK",
+      "err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1041
+          }
+        ]
+      },
+      "slot": 536945035
+    },
+    {
+      "label": "reject_double_pay",
+      "signature": "KkBvGgBbzcYgYxFUeFj5Rj9rRgLfHYF4jDL8BdhPjVgdp2VfbGXh8GEt1GZVRrJKKsruoPkUJxCnJc62cUu3A1M",
+      "err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1038
+          }
+        ]
+      },
+      "slot": 536945048
+    }
+  ],
+  "accounts": {
+    "board": "3sPTMd4o8jipnxePCwxC7qPtskg1eHVD13tfgQpp85yw",
+    "bounty": "3yHmKiGxVqaWzyF8CmseavB6FbAu1etjYiURdsyG43ix",
+    "submission": "DN3x8kJNVfjLueAbueyzG1zuwzpg6dddJDBj3qtPfSBg",
+    "authority": "BxUoTRfRNhDSVki46JqP8gcWAxiPefy6shGWJf8FRdPM",
+    "sponsor": "2gmryTc2oAVZMy4MuSzSgJ7gfD9zP4GK9LrbiMhD1vuq",
+    "worker": "AjKJNLeN5TrzoqMAHfLbtzr6eXdKStyq1nwXAyis99fo"
+  },
+  "workerPayoutLamports": 48750000
+}

@@ -1,0 +1,231 @@
+// ProofBounty - proof-of-work bounty board with SOL escrow.
+// Built with Qora for Solana Devnet. Sponsor locks SOL in a bounty PDA,
+// a worker claims the slot and submits a proof hash, sponsor approves
+// (automatic payout minus board fee) or rejects for revision.
+program ProofBounty {
+    import "qora.clock";
+    const MAX_FEE_BPS: u64 = 1000;
+    const MAX_REVISIONS: u8 = 5;
+    enum BountyStatus {
+        Open,
+        Claimed,
+        Submitted,
+        Paid,
+        Cancelled
+    }
+    account Board {
+        authority: Address,
+        fee_bps: u64,
+        total_bounties: u64,
+        total_paid_lamports: u64,
+        paused: bool,
+        bump: u8
+    }
+    account Bounty {
+        board: Address,
+        sponsor: Address,
+        worker: Address,
+        has_worker: bool,
+        reward_lamports: u64,
+        deadline_slot: u64,
+        status: BountyStatus,
+        proof_hash: Bytes<32>,
+        submissions: u8,
+        bump: u8
+    }
+    account Submission {
+        bounty: Address,
+        worker: Address,
+        proof_hash: Bytes<32>,
+        revision: u8,
+        accepted: bool,
+        bump: u8
+    }
+    error BountyError {
+        InvalidFee,
+        InvalidReward,
+        InvalidDeadline,
+        BoardPaused,
+        NotOpen,
+        DeadlinePassed,
+        SelfClaim,
+        WrongWorker,
+        WrongSponsor,
+        WrongStatus,
+        EmptyProof,
+        TooManyRevisions,
+        AlreadyFinal,
+        WrongRecipient
+    }
+    event BoardInitialized {
+        authority: Address,
+        fee_bps: u64
+    }
+    event BountyCreated {
+        sponsor: Address,
+        reward_lamports: u64,
+        deadline_slot: u64
+    }
+    event BountyClaimed {
+        worker: Address
+    }
+    event ProofSubmitted {
+        worker: Address,
+        revision: u8
+    }
+    event BountyPaid {
+        worker: Address,
+        payout_lamports: u64,
+        fee_lamports: u64
+    }
+    event ProofRejected {
+        revision: u8
+    }
+    event BountyCancelled {
+        refund_lamports: u64
+    }
+    // Board fee in lamports: floor(reward * fee_bps / 10000).
+    // Split form keeps every intermediate in range for fee_bps <= 1000:
+    // (reward / 10000) * fee_bps <= reward / 10 and the remainder term
+    // is below 10000 * 1000, so checked arithmetic can never overflow.
+    function fee_amount(reward: u64, fee_bps: u64) -> u64
+        requires fee_bps <= 1000
+        ensures result <= reward
+    {
+        return (reward / 10000) * fee_bps + ((reward % 10000) * fee_bps) / 10000;
+    }
+    function payout_amount(reward: u64, fee_bps: u64) -> u64
+        requires fee_bps <= 1000
+        ensures result <= reward
+        ensures reward - result <= reward / 10
+    {
+        return reward - ((reward / 10000) * fee_bps + ((reward % 10000) * fee_bps) / 10000);
+    }
+    function is_zero_hash(hash: Bytes<32>) -> bool {
+        let mut all_zero: bool = true;
+        for i in 0..32 {
+            if (hash[i] != 0) {
+                all_zero = false;
+            }
+        }
+        return all_zero;
+    }
+    instruction initialize_board(authority: Mut<Signer>, board: Init<PDA<Board>>[payer: authority, seeds:["board", authority.key], bump: bump], system: SystemProgram, fee_bps: u64, bump: u8) {
+        require(fee_bps <= MAX_FEE_BPS, BountyError::InvalidFee);
+        board.authority = authority.key;
+        board.fee_bps = fee_bps;
+        board.total_bounties = 0;
+        board.total_paid_lamports = 0;
+        board.paused = false;
+        board.bump = pda_bump(board);
+        emit BoardInitialized {
+            authority: authority.key,
+            fee_bps: fee_bps
+        };
+    }
+    instruction create_bounty(sponsor: Mut<Signer>, board: Mut<PDA<Board>>[seeds:["board", board_authority], bump: board_bump], bounty: Init<PDA<Bounty>>[payer: sponsor, seeds:["bounty", board.key, bounty_id], bump: bump], system: SystemProgram, board_authority: Address, bounty_id: u64, reward_lamports: u64, deadline_slots_from_now: u64, board_bump: u8, bump: u8) {
+        require(! board.paused, BountyError::BoardPaused);
+        require(reward_lamports > 0, BountyError::InvalidReward);
+        require(deadline_slots_from_now > 0, BountyError::InvalidDeadline);
+        let deadline: u64 = clock::slot() + deadline_slots_from_now;
+        system_transfer(sponsor, bounty, reward_lamports, system);
+        bounty.board = board.key;
+        bounty.sponsor = sponsor.key;
+        bounty.worker = sponsor.key;
+        bounty.has_worker = false;
+        bounty.reward_lamports = reward_lamports;
+        bounty.deadline_slot = deadline;
+        bounty.status = BountyStatus::Open;
+        bounty.submissions = 0;
+        bounty.bump = pda_bump(bounty);
+        board.total_bounties = board.total_bounties + 1;
+        emit BountyCreated {
+            sponsor: sponsor.key,
+            reward_lamports: reward_lamports,
+            deadline_slot: deadline
+        };
+    }
+    instruction claim(worker: Mut<Signer>, bounty: Mut<PDA<Bounty>>[seeds:["bounty", board, bounty_id], bump: bump], submission: Init<PDA<Submission>>[payer: worker, seeds:["submission", bounty.key, worker.key], bump: submission_bump], system: SystemProgram, board: Address, bounty_id: u64, bump: u8, submission_bump: u8) {
+        require(bounty.status == BountyStatus::Open, BountyError::NotOpen);
+        require(clock::slot() <= bounty.deadline_slot, BountyError::DeadlinePassed);
+        require(worker.key != bounty.sponsor, BountyError::SelfClaim);
+        bounty.worker = worker.key;
+        bounty.has_worker = true;
+        bounty.status = BountyStatus::Claimed;
+        submission.bounty = bounty.key;
+        submission.worker = worker.key;
+        submission.revision = 0;
+        submission.accepted = false;
+        submission.bump = pda_bump(submission);
+        emit BountyClaimed {
+            worker: worker.key
+        };
+    }
+    instruction submit_proof(worker: Signer, bounty: Mut<PDA<Bounty>>[seeds:["bounty", board, bounty_id], bump: bump, has_one: worker], submission: Mut<PDA<Submission>>[seeds:["submission", bounty.key, worker.key], bump: submission_bump, has_one: bounty, has_one: worker], board: Address, bounty_id: u64, proof_hash: Bytes<32>, bump: u8, submission_bump: u8) {
+        require(bounty.has_worker, BountyError::WrongStatus);
+        require(bounty.status == BountyStatus::Claimed || bounty.status == BountyStatus::Submitted, BountyError::WrongStatus);
+        require(clock::slot() <= bounty.deadline_slot, BountyError::DeadlinePassed);
+        require(! is_zero_hash(proof_hash), BountyError::EmptyProof);
+        require(submission.revision < MAX_REVISIONS, BountyError::TooManyRevisions);
+        submission.proof_hash = proof_hash;
+        submission.revision = submission.revision + 1;
+        bounty.proof_hash = proof_hash;
+        bounty.submissions = bounty.submissions + 1;
+        bounty.status = BountyStatus::Submitted;
+        emit ProofSubmitted {
+            worker: worker.key,
+            revision: submission.revision
+        };
+    }
+    instruction approve_and_pay(sponsor: Mut<Signer>, board: Mut<PDA<Board>>[seeds:["board", board_authority], bump: board_bump], bounty: Mut<PDA<Bounty>>[seeds:["bounty", board.key, bounty_id], bump: bump, has_one: board, has_one: sponsor], submission: Mut<PDA<Submission>>[seeds:["submission", bounty.key, worker_key], bump: submission_bump, has_one: bounty], worker: Mut<Recipient>, fee_recipient: Mut<Recipient>, board_authority: Address, bounty_id: u64, worker_key: Address, board_bump: u8, bump: u8, submission_bump: u8) {
+        require(bounty.status == BountyStatus::Submitted, BountyError::WrongStatus);
+        require(bounty.has_worker && worker.key == bounty.worker && worker_key == bounty.worker, BountyError::WrongRecipient);
+        require(fee_recipient.key == board.authority, BountyError::WrongRecipient);
+        require(sponsor.key != bounty.worker, BountyError::SelfClaim);
+        let fee: u64 = fee_amount(bounty.reward_lamports, board.fee_bps);
+        let payout: u64 = payout_amount(bounty.reward_lamports, board.fee_bps);
+        bounty.status = BountyStatus::Paid;
+        submission.accepted = true;
+        board.total_paid_lamports = board.total_paid_lamports + payout;
+        transfer_lamports(bounty, worker, payout);
+        if (fee > 0) {
+            transfer_lamports(bounty, fee_recipient, fee);
+        }
+        emit BountyPaid {
+            worker: worker.key,
+            payout_lamports: payout,
+            fee_lamports: fee
+        };
+    }
+    instruction reject(sponsor: Signer, bounty: Mut<PDA<Bounty>>[seeds:["bounty", board, bounty_id], bump: bump, has_one: sponsor], submission: Mut<PDA<Submission>>[seeds:["submission", bounty.key, worker_key], bump: submission_bump, has_one: bounty], board: Address, bounty_id: u64, worker_key: Address, bump: u8, submission_bump: u8) {
+        require(bounty.status == BountyStatus::Submitted, BountyError::WrongStatus);
+        require(worker_key == bounty.worker, BountyError::WrongWorker);
+        bounty.status = BountyStatus::Claimed;
+        emit ProofRejected {
+            revision: submission.revision
+        };
+    }
+    instruction cancel_bounty(sponsor: Mut<Signer>, bounty: Mut<PDA<Bounty>>[seeds:["bounty", board, bounty_id], bump: bump, has_one: sponsor], board: Address, bounty_id: u64, bump: u8) {
+        require(bounty.status != BountyStatus::Paid && bounty.status != BountyStatus::Cancelled, BountyError::AlreadyFinal);
+        require(bounty.status == BountyStatus::Open || clock::slot() > bounty.deadline_slot, BountyError::WrongStatus);
+        let refund: u64 = bounty.reward_lamports;
+        bounty.status = BountyStatus::Cancelled;
+        transfer_lamports(bounty, sponsor, refund);
+        emit BountyCancelled {
+            refund_lamports: refund
+        };
+    }
+    instruction set_paused(authority: Signer, board: Mut<PDA<Board>>[seeds:["board", authority.key], bump: bump, has_one: authority], paused: bool, bump: u8) {
+        board.paused = paused;
+    }
+    instruction update_fee(authority: Signer, board: Mut<PDA<Board>>[seeds:["board", authority.key], bump: bump, has_one: authority], fee_bps: u64, bump: u8) {
+        require(fee_bps <= MAX_FEE_BPS, BountyError::InvalidFee);
+        board.fee_bps = fee_bps;
+    }
+    function test_fee_split() {
+        require(fee_amount(1000000, 250) == 25000, BountyError::InvalidFee);
+        require(payout_amount(1000000, 250) == 975000, BountyError::InvalidFee);
+        require(fee_amount(1000000, 0) == 0, BountyError::InvalidFee);
+        require(payout_amount(999, 1000) == 900, BountyError::InvalidFee);
+    }
+}
