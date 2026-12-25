@@ -83,7 +83,7 @@ solana program deploy build/program.so \
 
 # 4. Run the end-to-end Devnet test
 echo <PROGRAM_ID> > PROGRAM_ID.txt
-cd client && npm install && node test-devnet.js
+npm install @solana/web3.js && node test-devnet.js
 ```
 
 The test client uses disposable Devnet keypairs (`deployer`, `sponsor`,

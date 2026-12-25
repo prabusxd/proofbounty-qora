@@ -1,7 +1,6 @@
 # Draf quote submisi Qora Developer Grant #001
 
-Status: deploy Devnet + tes nyata SELESAI 25 Des 2026. Sisa: publish GitHub
-(isi <GITHUB_URL>), lalu user quote postingan asli
+Status: deploy Devnet + tes nyata + publish GitHub SELESAI 25 Des 2026. Sisa: user quote postingan asli
 https://x.com/i/status/2136183891052667205 dari HP sebelum
 1 Januari 2027 06.59 WIB. Muse tidak posting atas nama user.
 
@@ -11,7 +10,7 @@ ProofBounty — a proof-of-work bounty board with SOL escrow, built in Qora and 
 
 Sponsor locks SOL in a bounty PDA, worker claims and submits a proof hash, sponsor approves for automatic payout (minus board fee) or rejects for revision. 9 instructions, 3 PDA account types, status machine, slot deadlines, has_one + canonical seeds, checked arithmetic, fee-split source contracts tested with qora property/fuzz.
 
-Repo: <GITHUB_URL>
+Repo: https://github.com/prabusxd/proofbounty-qora
 Program ID (Devnet): 9ngKZ8oVXxBXptmNmryAYosNm6HNqzE9fKQ6CCZCGQMm
 Explorer: https://explorer.solana.com/address/9ngKZ8oVXxBXptmNmryAYosNm6HNqzE9fKQ6CCZCGQMm?cluster=devnet
 Deploy tx: usBLHfcZCAtQkCevPPY6e6bHPXbwyvMFL5pVcD4SMR1emU78dRsuGBNUHSczwGuFHhP4JHfXHm2tY6pgXhfdgoS
