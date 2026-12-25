@@ -13,7 +13,7 @@ test SOL with no monetary value.
 
 - Source: [`main.qora`](main.qora) (single file, core logic in Qora)
 - Program ID (Devnet): `9ngKZ8oVXxBXptmNmryAYosNm6HNqzE9fKQ6CCZCGQMm`
-- Deploy signature: `usBLHfcZCAtQkCevPPY6e6bHPXbwyvMFL5pVcD4SMR1emU78dRsuGBNUHSczwGuFHhP4JHfXHm2tY6pgXhfdgoS`
+- Deploy signature: `[usBLHfcZCAtQkCevPPY6e6bHPXbwyvMFL5pVcD4SMR1emU78dRsuGBNUHSczwGuFHhP4JHfXHm2tY6pgXhfdgoS](https://explorer.solana.com/tx/usBLHfcZCAtQkCevPPY6e6bHPXbwyvMFL5pVcD4SMR1emU78dRsuGBNUHSczwGuFHhP4JHfXHm2tY6pgXhfdgoS?cluster=devnet)`
 - Explorer: https://explorer.solana.com/address/9ngKZ8oVXxBXptmNmryAYosNm6HNqzE9fKQ6CCZCGQMm?cluster=devnet
 - Test evidence: [`test-results.json`](test-results.json) and the table below
 
@@ -101,13 +101,13 @@ Successful flow:
 
 | Step | Signature |
 | --- | --- |
-| initialize_board | `4kHsVrLjiHLeo4QZLxXiFanMo9s3jubU8wpTwotNGq3WZSpKggkHJ1qRZNUo2RJctEkTt4RVaY5Xiijtry87MjyQ` |
-| create_bounty | `HQavCLaY85DfDTzVsK51jBpeV1vd2Ghpa96q96k8j3T3799ALSRWHQDbuiv1XrrPjxV9UUXSdWtsgEDvq51sWPm` |
-| claim | `54ubrMSa24h2GAjYPTDmbkogda2W7e4vQv9eDFFwfm4wkrs7zGg6fUY6Qis1PevLa9DbhKH97AjoLqiBcoiPFGyB` |
-| submit_proof | `LSsK1Ne8unFuJEBuf5mWCPL7T9LgSQt3wQoN3Ujakf3bbnukKSnaKyuajrHpT7cWnsitYyFK8JVajDEMJtjiEvJ` |
-| reject_proof | `5XDkbHAY7JiM2VYY3VFaCjFAN297phVZ2xfAE42wfeoakmcWaEDPArMeM1uRwiV9jMWWdYN7QnyZPkS518g87cME` |
-| submit_proof_revision | `Cm3h3vx2k55NjVPNXTwUPCi8iBcFRW6dreU2gNzoorwTGvAB4cqTGyftiBvQTn1cKCPxiKvuiMsT6qq8KJKqizY` |
-| approve_and_pay | `3KuN1TSF5oCm4jw5qzvjzjequvHaEYRVdNq6VgGFSQusEQwo4p1bqR47SuXXzADZHuwMFcYkVtQEzCpXmFpfCFh9` |
+| initialize_board | `[4kHsVrLjiHLeo4QZLxXiFanMo9s3jubU8wpTwotNGq3WZSpKggkHJ1qRZNUo2RJctEkTt4RVaY5Xiijtry87MjyQ](https://explorer.solana.com/tx/4kHsVrLjiHLeo4QZLxXiFanMo9s3jubU8wpTwotNGq3WZSpKggkHJ1qRZNUo2RJctEkTt4RVaY5Xiijtry87MjyQ?cluster=devnet)` |
+| create_bounty | `[HQavCLaY85DfDTzVsK51jBpeV1vd2Ghpa96q96k8j3T3799ALSRWHQDbuiv1XrrPjxV9UUXSdWtsgEDvq51sWPm](https://explorer.solana.com/tx/HQavCLaY85DfDTzVsK51jBpeV1vd2Ghpa96q96k8j3T3799ALSRWHQDbuiv1XrrPjxV9UUXSdWtsgEDvq51sWPm?cluster=devnet)` |
+| claim | `[54ubrMSa24h2GAjYPTDmbkogda2W7e4vQv9eDFFwfm4wkrs7zGg6fUY6Qis1PevLa9DbhKH97AjoLqiBcoiPFGyB](https://explorer.solana.com/tx/54ubrMSa24h2GAjYPTDmbkogda2W7e4vQv9eDFFwfm4wkrs7zGg6fUY6Qis1PevLa9DbhKH97AjoLqiBcoiPFGyB?cluster=devnet)` |
+| submit_proof | `[LSsK1Ne8unFuJEBuf5mWCPL7T9LgSQt3wQoN3Ujakf3bbnukKSnaKyuajrHpT7cWnsitYyFK8JVajDEMJtjiEvJ](https://explorer.solana.com/tx/LSsK1Ne8unFuJEBuf5mWCPL7T9LgSQt3wQoN3Ujakf3bbnukKSnaKyuajrHpT7cWnsitYyFK8JVajDEMJtjiEvJ?cluster=devnet)` |
+| reject_proof | `[5XDkbHAY7JiM2VYY3VFaCjFAN297phVZ2xfAE42wfeoakmcWaEDPArMeM1uRwiV9jMWWdYN7QnyZPkS518g87cME](https://explorer.solana.com/tx/5XDkbHAY7JiM2VYY3VFaCjFAN297phVZ2xfAE42wfeoakmcWaEDPArMeM1uRwiV9jMWWdYN7QnyZPkS518g87cME?cluster=devnet)` |
+| submit_proof_revision | `[Cm3h3vx2k55NjVPNXTwUPCi8iBcFRW6dreU2gNzoorwTGvAB4cqTGyftiBvQTn1cKCPxiKvuiMsT6qq8KJKqizY](https://explorer.solana.com/tx/Cm3h3vx2k55NjVPNXTwUPCi8iBcFRW6dreU2gNzoorwTGvAB4cqTGyftiBvQTn1cKCPxiKvuiMsT6qq8KJKqizY?cluster=devnet)` |
+| approve_and_pay | `[3KuN1TSF5oCm4jw5qzvjzjequvHaEYRVdNq6VgGFSQusEQwo4p1bqR47SuXXzADZHuwMFcYkVtQEzCpXmFpfCFh9](https://explorer.solana.com/tx/3KuN1TSF5oCm4jw5qzvjzjequvHaEYRVdNq6VgGFSQusEQwo4p1bqR47SuXXzADZHuwMFcYkVtQEzCpXmFpfCFh9?cluster=devnet)` |
 
 Worker payout checked exact: **48,750,000 lamports** =
 50,000,000 reward minus 2.5% board fee (250 bps).
@@ -116,11 +116,11 @@ Rejected transactions with confirmed on-chain receipts:
 
 | Case | Error | Signature |
 | --- | --- | --- |
-| create_bounty reward 0 | Custom 1030 | `5fmPfBxvi5pgb4UAY4SpLQvsJbXQvNVcPXTgDe5TJZbRuzS4xGTGGvgVNGSGiHxZEAxCbdKq3pgvkAvFyxSB98fk` |
-| second claim by another worker | Custom 1033 | `26eCgKgU5ysMAyqxeX2L4VmFyycJZ256NzD62jsbTjmJNoTdE6iGoinWACJ9TnnCSTrEWSPuLmEhMnoQiGWWpQ2J` |
-| approve by non-sponsor | Custom 4 | `4FMxjVxNChRaozRwyWYxyKDqBCXzZsE8dEigTrtSe9XKqCaVRQiJy4qwFVtkShTznauuFMReAuzDEs4zjiwuz4Zx` |
-| cancel after paid | Custom 1041 | `2wupukubGPrXcAgKGuXdNDAghQqxD1vYzHKcHn959UhuXsbi4CiC1ispQ2qMJhrpHKT6hyGMLjePfH7qSHUFo6XK` |
-| double pay | Custom 1038 | `KkBvGgBbzcYgYxFUeFj5Rj9rRgLfHYF4jDL8BdhPjVgdp2VfbGXh8GEt1GZVRrJKKsruoPkUJxCnJc62cUu3A1M` |
+| create_bounty reward 0 | Custom 1030 | `[5fmPfBxvi5pgb4UAY4SpLQvsJbXQvNVcPXTgDe5TJZbRuzS4xGTGGvgVNGSGiHxZEAxCbdKq3pgvkAvFyxSB98fk](https://explorer.solana.com/tx/5fmPfBxvi5pgb4UAY4SpLQvsJbXQvNVcPXTgDe5TJZbRuzS4xGTGGvgVNGSGiHxZEAxCbdKq3pgvkAvFyxSB98fk?cluster=devnet)` |
+| second claim by another worker | Custom 1033 | `[26eCgKgU5ysMAyqxeX2L4VmFyycJZ256NzD62jsbTjmJNoTdE6iGoinWACJ9TnnCSTrEWSPuLmEhMnoQiGWWpQ2J](https://explorer.solana.com/tx/26eCgKgU5ysMAyqxeX2L4VmFyycJZ256NzD62jsbTjmJNoTdE6iGoinWACJ9TnnCSTrEWSPuLmEhMnoQiGWWpQ2J?cluster=devnet)` |
+| approve by non-sponsor | Custom 4 | `[4FMxjVxNChRaozRwyWYxyKDqBCXzZsE8dEigTrtSe9XKqCaVRQiJy4qwFVtkShTznauuFMReAuzDEs4zjiwuz4Zx](https://explorer.solana.com/tx/4FMxjVxNChRaozRwyWYxyKDqBCXzZsE8dEigTrtSe9XKqCaVRQiJy4qwFVtkShTznauuFMReAuzDEs4zjiwuz4Zx?cluster=devnet)` |
+| cancel after paid | Custom 1041 | `[2wupukubGPrXcAgKGuXdNDAghQqxD1vYzHKcHn959UhuXsbi4CiC1ispQ2qMJhrpHKT6hyGMLjePfH7qSHUFo6XK](https://explorer.solana.com/tx/2wupukubGPrXcAgKGuXdNDAghQqxD1vYzHKcHn959UhuXsbi4CiC1ispQ2qMJhrpHKT6hyGMLjePfH7qSHUFo6XK?cluster=devnet)` |
+| double pay | Custom 1038 | `[KkBvGgBbzcYgYxFUeFj5Rj9rRgLfHYF4jDL8BdhPjVgdp2VfbGXh8GEt1GZVRrJKKsruoPkUJxCnJc62cUu3A1M](https://explorer.solana.com/tx/KkBvGgBbzcYgYxFUeFj5Rj9rRgLfHYF4jDL8BdhPjVgdp2VfbGXh8GEt1GZVRrJKKsruoPkUJxCnJc62cUu3A1M?cluster=devnet)` |
 
 ## Limitations (honest)
 
